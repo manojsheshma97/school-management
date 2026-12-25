@@ -1,0 +1,10 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Attendance', ~{::section})}"><body><section>
+<h1>Attendance</h1><p class="mute" th:unless="${group}">You are not a class teacher right now. The school office can give you a class.</p>
+<th:block th:if="${group}"><p class="mute" th:text="${group.name + ' · ' + #temporals.format(day, 'EEEE, d MMMM')}"></p>
+<form class="card gap" data-auto><label class="cell"><span>Day</span><input type="date" name="day" th:value="${day}" th:max="${today}" th:min="${today.minusDays(14)}"></label><noscript><div class="pad"><button class="main">Show day</button></div></noscript></form>
+<p class="foot" th:text="${taken ? 'Already saved for this day. You can change it for 14 days.' : 'Not taken yet. Everyone starts as present.'}"></p>
+<form method="post" th:action="@{/class/attendance}"><input type="hidden" name="day" th:value="${day}"><div class="card list gap">
+  <label class="cell" th:each="r : ${register}"><span class="grow"><b th:text="${r.name}"></b><small th:text="${r.username}"></small></span>
+    <input type="checkbox" role="switch" name="present" th:value="${r.id}" th:checked="${r.present == null or r.present}" th:attr="aria-label=${r.name + ' is present'}"></label></div>
+  <button class="main">Save attendance</button></form></th:block>
+</section></body></html>

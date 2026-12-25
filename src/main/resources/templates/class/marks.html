@@ -1,0 +1,10 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Marks', ~{::section})}"><body><section>
+<h1>Marks</h1><p class="mute" th:unless="${group}">You are not a class teacher right now. The school office can give you a class.</p>
+<th:block th:if="${group}"><p class="mute" th:text="${group.name}"></p>
+<form class="card gap" data-auto><label class="cell"><span>Subject</span><select name="subject"><option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == subject}"></option></select></label>
+  <label class="cell"><span>Exam</span><select name="term"><option th:each="t : ${terms}" th:value="${t.key}" th:text="${t.value}" th:selected="${t.key == term}"></option></select></label><noscript><div class="pad"><button class="main">Show marks</button></div></noscript></form>
+<form method="post" th:action="@{/class/marks}"><input type="hidden" name="subject" th:value="${subject}"><input type="hidden" name="term" th:value="${term}"><div class="card list gap">
+  <label class="cell" th:each="r : ${rows}"><span class="grow"><b th:text="${r.name}"></b><small th:text="${r.username}"></small></span>
+    <input class="score" type="number" inputmode="numeric" min="0" max="100" placeholder="–" th:name="${'score-' + r.id}" th:value="${typed != null ? typed.get('score-' + r.id) : r.score}" th:attr="aria-label=${'Mark for ' + r.name}"></label></div>
+  <p class="foot">Out of 100. Leave empty if there is no mark.</p><button class="main">Save marks</button></form></th:block>
+</section></body></html>

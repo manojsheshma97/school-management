@@ -1,0 +1,16 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Sign in', ~{::section})}"><body><section>
+<div class="signin">
+<h1 th:text="${school}">School</h1><p class="mute">Sign in to see attendance, marks, fees and notices.</p>
+<p class="note bad" role="alert" th:if="${param.error}">That user name and password did not work. After five wrong tries, wait five minutes.</p>
+<p class="note good" role="status" th:if="${param.changed}">Password changed. Sign in with the new one.</p>
+<p class="note good" role="status" th:if="${param.again}">Please sign in again.</p>
+<p class="note good" role="status" th:if="${param.out}">You are signed out.</p>
+<form th:action="@{/login}" method="post" id="signin"><div class="card">
+  <label class="cell"><span>User name</span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  <label class="cell"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label></div>
+  <button class="main">Sign in</button></form>
+<p class="foot">Forgot your password? The school office can give you a new one.</p>
+<div th:if="${demo}"><h2>Try the demo</h2><p class="mute">Everyone in it is made up.</p>
+<div class="choices" th:attr="data-password=${demoPassword}"><button type="button" class="pill" th:each="d : ${demo}" th:attr="data-demo=${d.value}" th:text="${d.key}"></button></div></div>
+</div>
+</section></body></html>

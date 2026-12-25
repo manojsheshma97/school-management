@@ -1,0 +1,3 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Something went wrong</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"></head>
+<body><main><h1 th:text="${status == 404 ? 'Page not found' : status == 403 ? 'This page is not for you' : 'Something went wrong'}">Something went wrong</h1>
+<p class="mute" th:text="${status == 404 ? 'It may have been removed, or the address is wrong.' : status == 403 ? 'It may belong to another account, or this page was open too long.' : 'Please go back and try again.'}"></p><a class="main" href="/">Go to the start</a></main></body></html>

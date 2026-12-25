@@ -1,0 +1,12 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Overview', ~{::section})}"><body><section>
+<h1>Overview</h1>
+<div class="tiles">
+  <a class="card pad" href="/office/students"><p class="mute">Students</p><p class="big" th:text="${studentCount}"></p></a>
+  <a class="card pad" href="/office/teachers"><p class="mute">Teachers</p><p class="big" th:text="${teacherCount}"></p></a>
+  <div class="card pad"><p class="mute">Fees paid this year</p><p class="big" th:text="${@rupees.of(totals.feesPaid)}"></p></div>
+  <div class="card pad"><p class="mute">Fees still due</p><p class="big" th:text="${@rupees.of(totals.feesDue)}"></p></div>
+</div>
+<h2>Classes</h2>
+<ul class="card list"><li th:each="c : ${classes}"><a class="cell go" th:href="@{/office/students(classId=${c.id})}"><span class="grow"><b th:text="${c.name}"></b>
+  <small th:text="${(c.teacher ?: 'No class teacher') + ' · ' + @rupees.of(c.yearlyFee) + ' a year'}"></small></span><span class="mute" th:text="${c.students + (c.students == 1 ? ' student' : ' students')}"></span></a></li></ul>
+</section></body></html>

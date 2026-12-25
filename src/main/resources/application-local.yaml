@@ -1,0 +1,11 @@
+# Used by `mvn spring-boot:run`: made-up people, and their sign-in details on the sign-in page.
+server:
+  address: 127.0.0.1 # the demo password is public, so do not answer other devices
+
+spring:
+  thymeleaf:
+    cache: false
+
+school:
+  demo: true
+  demo-password: sunrise-demo

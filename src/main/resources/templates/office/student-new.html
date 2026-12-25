@@ -1,0 +1,11 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Add student', ~{::section})}"><body><section>
+<a class="back" href="/office/students">Students</a><h1>Add student</h1>
+<form method="post" th:action="@{/office/students}"><h2>Student</h2><div class="card">
+  <label class="cell"><span>Full name</span><input name="name" maxlength="100" required autocomplete="off" th:value="${typed?.get('name')}"></label>
+  <label class="cell"><span>Class</span><select name="classId" required><option value="">Choose</option><option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.name}" th:selected="${typed != null and typed.get('classId') == '' + c.id}"></option></select></label></div>
+  <h2>Parent</h2><div class="card">
+  <label class="cell"><span>Full name</span><input name="parentName" maxlength="100" required autocomplete="off" th:value="${typed?.get('parentName')}"></label>
+  <label class="cell"><span>Mobile</span><input name="parentPhone" type="tel" inputmode="tel" required autocomplete="off" th:value="${typed?.get('parentPhone')}"></label></div>
+  <p class="foot">If this mobile number already has a parent account, the student is added to that family.</p>
+  <button class="main">Add student</button></form>
+</section></body></html>

@@ -1,0 +1,10 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Students', ~{::section})}"><body><section>
+<div class="head"><h1>Students</h1><a class="pill" href="/office/students/new">Add student</a></div>
+<form class="card" role="search" data-auto><label class="cell"><span>Search</span><input type="search" name="search" th:value="${search}" placeholder="Name or user name"></label>
+  <label class="cell"><span>Class</span><select name="classId"><option value="">All classes</option><option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == classId}"></option></select></label>
+  <noscript><div class="pad"><button class="main">Search</button></div></noscript></form>
+<ul class="card list gap"><li th:each="s : ${students}"><a class="cell go" th:href="@{/office/students/{id}(id=${s.id})}"><span class="grow"><b th:text="${s.name}"></b>
+  <small th:text="${s.username + ' · ' + s.className}"></small></span><span class="tag" th:unless="${s.active}">Left</span></a></li>
+  <li class="cell mute" th:if="${#lists.isEmpty(students)}">Nobody found</li></ul>
+<p class="foot" th:if="${#lists.size(students) == 200}">Showing the first 200. Search to narrow the list.</p>
+</section></body></html>

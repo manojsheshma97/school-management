@@ -1,0 +1,17 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page(${student.name}, ~{::section})}"><body><section>
+<a class="back" href="/office/students">Students</a>
+<div class="head"><h1 th:text="${student.name}"></h1><span class="tag" th:unless="${student.active}">Left</span></div>
+<p class="mute" th:text="${student.className + ' · ' + student.username}"></p>
+<form th:if="${fees.due > 0}" method="post" th:action="@{/office/students/{id}/fees(id=${student.id})}"><h2>Record a fee payment</h2>
+  <input type="hidden" name="requestKey" th:value="${requestKey}"><div class="card">
+  <label class="cell"><span>Amount in rupees</span><input name="amount" type="number" inputmode="numeric" min="1" th:max="${fees.due}" required th:value="${typed?.get('amount')}"></label></div>
+  <button class="main">Record payment</button></form>
+<th:block th:replace="~{parts/student :: details}"></th:block>
+<h2>Parent</h2>
+<div class="card list"><div class="cell"><span class="grow"><b th:text="${student.parentName}"></b><small th:text="${student.parentUsername}"></small></span><a th:href="${'tel:+91' + student.parentPhone}" th:text="${student.parentPhone}"></a></div></div>
+<h2>Account</h2>
+<div class="card list">
+  <form class="cell" method="post" th:action="@{/office/accounts/{id}/password(id=${student.id})}" data-ask="Give the student a new temporary password? The old one will stop working."><input type="hidden" name="page" th:value="${student.id}"><button class="link">New password for student</button></form>
+  <form class="cell" method="post" th:action="@{/office/accounts/{id}/password(id=${student.parentId})}" data-ask="Give the parent a new temporary password? The old one will stop working."><input type="hidden" name="page" th:value="${student.id}"><button class="link">New password for parent</button></form>
+  <form class="cell" method="post" th:action="@{/office/accounts/{id}/active(id=${student.id})}" th:attr="data-ask=${student.active ? 'Mark as left? They will not be able to sign in. Their records stay.' : null}"><input type="hidden" name="active" th:value="${!student.active}"><button class="link" th:classappend="${student.active ? 'red' : ''}" th:text="${student.active ? 'Mark as left' : 'Bring back'}"></button></form></div>
+</section></body></html>

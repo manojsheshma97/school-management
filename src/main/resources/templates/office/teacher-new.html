@@ -1,0 +1,9 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Add teacher', ~{::section})}"><body><section>
+<a class="back" href="/office/teachers">Teachers</a><h1>Add teacher</h1>
+<form method="post" th:action="@{/office/teachers}"><div class="card gap">
+  <label class="cell"><span>Full name</span><input name="name" maxlength="100" required autocomplete="off" th:value="${typed?.get('name')}"></label>
+  <label class="cell"><span>Mobile</span><input name="phone" type="tel" inputmode="tel" required autocomplete="off" th:value="${typed?.get('phone')}"></label>
+  <label class="cell"><span>Monthly salary</span><input name="salary" type="number" inputmode="numeric" min="1" max="1000000" required th:value="${typed?.get('salary')}"></label>
+  <label class="cell"><span>Class teacher of</span><select name="classId"><option value="">No class</option><option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.name}"></option></select></label></div>
+  <p class="foot">Only classes without a teacher are listed.</p><button class="main">Add teacher</button></form>
+</section></body></html>

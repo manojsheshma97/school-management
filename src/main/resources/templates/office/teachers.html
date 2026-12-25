@@ -1,0 +1,10 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Teachers', ~{::section})}"><body><section>
+<div class="head"><h1>Teachers</h1><a class="pill" href="/office/teachers/new">Add teacher</a></div>
+<ul class="card list"><li th:each="t : ${teachers}"><a class="cell go" th:href="@{/office/teachers/{id}(id=${t.id})}"><span class="grow"><b th:text="${t.name}"></b>
+  <small th:text="${t.username + ' · ' + (t.className ?: 'No class')}"></small></span><span class="tag" th:unless="${t.active}">Left</span></a></li></ul>
+<h2 th:text="${'Salaries for ' + #temporals.format(month, 'MMMM yyyy')}"></h2>
+<p class="mute" th:if="${#lists.isEmpty(unpaid)}">Everyone has been paid this month.</p>
+<form th:unless="${#lists.isEmpty(unpaid)}" method="post" th:action="@{/office/salaries}" data-ask="Record these salaries as paid?"><div class="card list">
+  <label class="cell" th:each="u : ${unpaid}"><span class="grow"><b th:text="${u.name}"></b><small th:text="${@rupees.of(u.salary)}"></small></span><input type="checkbox" role="switch" name="teacher" th:value="${u.id}"></label></div>
+  <p class="foot">This only keeps a record. It does not send money.</p><button class="main">Record as paid</button></form>
+</section></body></html>

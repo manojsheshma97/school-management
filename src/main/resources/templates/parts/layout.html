@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title th:text="${title + ' · ' + school}">School</title>
+  <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" th:if="${me != null}">
+  <div class="row"><a class="school" href="/" th:text="${school}">School</a>
+    <form th:action="@{/logout}" method="post"><button class="link">Sign out</button></form></div>
+  <nav aria-label="Main" th:with="r=${me.role}">
+    <a th:if="${r == 'ADMIN'}" href="/office" th:attr="aria-current=${path == '/office' ? 'page' : null}">Overview</a>
+    <a th:if="${r == 'ADMIN'}" href="/office/students" th:attr="aria-current=${#strings.startsWith(path, '/office/students') ? 'page' : null}">Students</a>
+    <a th:if="${r == 'ADMIN'}" href="/office/teachers" th:attr="aria-current=${#strings.startsWith(path, '/office/teachers') ? 'page' : null}">Teachers</a>
+    <a th:if="${r == 'TEACHER'}" href="/class" th:attr="aria-current=${path == '/class' ? 'page' : null}">Attendance</a>
+    <a th:if="${r == 'TEACHER'}" href="/class/marks" th:attr="aria-current=${path == '/class/marks' ? 'page' : null}">Marks</a>
+    <a th:if="${r == 'TEACHER'}" href="/class/salary" th:attr="aria-current=${path == '/class/salary' ? 'page' : null}">Salary</a>
+    <a th:if="${r == 'STUDENT' or r == 'PARENT'}" href="/family" th:attr="aria-current=${path == '/family' ? 'page' : null}">Overview</a>
+    <a href="/notices" th:attr="aria-current=${path == '/notices' ? 'page' : null}">Notices</a>
+    <a href="/feedback" th:attr="aria-current=${path == '/feedback' ? 'page' : null}">Feedback</a>
+    <a href="/password" th:attr="aria-current=${path == '/password' ? 'page' : null}">Password</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="note good" role="status" th:if="${done}" th:text="${done}"></p>
+  <p class="note bad" role="alert" th:if="${problem}" th:text="${problem}"></p>
+  <section class="card pad new" th:if="${accounts}" aria-label="New sign-in details">
+    <h2>Write these down now</h2><p class="mute">The temporary password is shown only once. It must be changed at the first sign-in.</p>
+    <dl th:each="a : ${accounts}"><dt th:text="${a.name}"></dt><dd>User name <b th:text="${a.username}"></b></dd><dd>Password <b th:text="${a.password}"></b></dd></dl>
+  </section>
+  <th:block th:replace="${content}"></th:block>
+</main>
+</body></html>

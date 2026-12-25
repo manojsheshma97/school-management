@@ -1,0 +1,15 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Notices', ~{::section})}"><body><section>
+<h1>Notices</h1>
+<details class="card gap" th:if="${canPost}" th:open="${typed != null}"><summary>Write a notice</summary>
+<form method="post" th:action="@{/notices}">
+  <label class="cell"><span>Title</span><input name="title" maxlength="120" required th:value="${typed?.get('title')}"></label>
+  <label class="cell" th:if="${me.role == 'ADMIN'}"><span>For</span><select name="classId"><option value="">Whole school</option>
+    <option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.name}"></option></select></label>
+  <label class="cell tall"><span>Message</span><textarea name="body" rows="4" maxlength="2000" required th:text="${typed?.get('body')}"></textarea></label>
+  <div class="pad"><button class="main" th:text="${group != null ? 'Post to ' + group.name : 'Post notice'}"></button></div></form></details>
+<article class="card pad gap" th:each="n : ${notices}"><h2 th:text="${n.title}"></h2>
+  <p class="mute" th:text="${(n.className ?: 'Whole school') + ' · ' + n.author + ' · ' + #temporals.format(n.at, 'd MMMM, h:mm a')}"></p>
+  <p class="body" th:text="${n.body}"></p>
+  <form th:if="${n.mine}" method="post" th:action="@{/notices/{id}/delete(id=${n.id})}" data-ask="Delete this notice?"><button class="link red" th:attr="aria-label=${'Delete ' + n.title}">Delete</button></form></article>
+<p class="mute" th:if="${#lists.isEmpty(notices)}">No notices yet.</p>
+</section></body></html>

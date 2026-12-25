@@ -1,0 +1,21 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="details">
+<div class="tiles">
+  <div class="card pad"><p class="mute">Attendance this year</p><p class="big" th:text="${attendance.percent == null ? 'None yet' : attendance.percent + '%'}"></p>
+    <p class="mute" th:text="${attendance.present + ' of ' + attendance.days + ' days'}"></p></div>
+  <div class="card pad"><p class="mute">Fees due</p><p class="big" th:text="${@rupees.of(fees.due)}"></p>
+    <p class="mute" th:text="${@rupees.of(fees.paid) + ' of ' + @rupees.of(fees.total) + ' paid'}"></p>
+    <progress max="100" th:value="${fees.percent}" aria-label="Fees paid"></progress></div>
+</div>
+<h2>Marks</h2>
+<div class="card scroll" tabindex="0" role="region" aria-label="Marks"><table>
+  <thead><tr><th scope="col">Subject</th><th scope="col">First term</th><th scope="col">Mid-year</th><th scope="col">Final</th></tr></thead>
+  <tbody><tr th:each="r : ${results}"><th scope="row" th:text="${r.subject}"></th>
+    <td th:each="s : ${ {r.first, r.second, r.third} }"><span th:if="${s != null}" th:text="${s}"></span><span th:if="${s == null}" class="mute" aria-label="No mark yet">–</span></td></tr></tbody></table></div>
+<p class="foot">Out of 100.</p>
+<h2>Recent absences</h2>
+<ul class="card list"><li class="cell" th:each="d : ${absences}" th:text="${#temporals.format(d, 'EEEE, d MMMM')}"></li>
+  <li class="cell mute" th:if="${#lists.isEmpty(absences)}">No absences this year</li></ul>
+<h2>Fee payments</h2>
+<ul class="card list"><li class="cell" th:each="p : ${payments}"><span th:text="${#temporals.format(p.paidOn, 'd MMMM yyyy')}"></span><span class="end" th:text="${@rupees.of(p.amount)}"></span></li>
+  <li class="cell mute" th:if="${#lists.isEmpty(payments)}">Nothing paid this year</li></ul>
+</th:block>

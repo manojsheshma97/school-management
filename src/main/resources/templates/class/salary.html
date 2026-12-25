@@ -1,0 +1,5 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Salary', ~{::section})}"><body><section>
+<h1>Salary</h1>
+<th:block th:fragment="slips"><h2>Salary payments</h2><ul class="card list"><li class="cell" th:each="s : ${salaries}"><span class="grow"><b th:text="${#temporals.format(s.month, 'MMMM yyyy')}"></b><small th:text="${'Paid on ' + #temporals.format(s.paidOn, 'd MMMM')}"></small></span><span class="end" th:text="${@rupees.of(s.amount)}"></span></li>
+  <li class="cell mute" th:if="${#lists.isEmpty(salaries)}">Nothing recorded yet</li></ul></th:block>
+</section></body></html>

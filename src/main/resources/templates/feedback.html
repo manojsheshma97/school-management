@@ -1,0 +1,9 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page('Feedback', ~{::section})}"><body><section>
+<h1>Feedback</h1>
+<th:block th:if="${me.role == 'ADMIN'}"><article class="card pad gap" th:each="m : ${messages}"><p class="body" th:text="${m.message}"></p>
+  <p class="mute" th:text="${m.name + ' · ' + #strings.capitalize(#strings.toLowerCase(m.role)) + ' · ' + #temporals.format(m.at, 'd MMMM')}"></p></article>
+  <p class="mute" th:if="${#lists.isEmpty(messages)}">No messages yet.</p></th:block>
+<form th:if="${me.role != 'ADMIN'}" method="post" th:action="@{/feedback}"><p class="mute">Only the school office can read this. Your name is sent with it.</p>
+  <div class="card gap"><label class="cell tall"><span>Message</span><textarea name="message" rows="5" maxlength="1000" required th:text="${typed?.get('message')}"></textarea></label></div>
+  <button class="main">Send</button></form>
+</section></body></html>

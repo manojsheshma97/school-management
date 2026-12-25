@@ -1,0 +1,18 @@
+name: school-management
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: school
+      POSTGRES_USER: school
+      POSTGRES_PASSWORD: school
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U school"]
+      interval: 2s
+      retries: 20
+volumes:
+  pgdata:

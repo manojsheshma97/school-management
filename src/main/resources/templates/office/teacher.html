@@ -1,0 +1,14 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parts/layout :: page(${teacher.name}, ~{::section})}"><body><section>
+<a class="back" href="/office/teachers">Teachers</a>
+<div class="head"><h1 th:text="${teacher.name}"></h1><span class="tag" th:unless="${teacher.active}">Left</span></div>
+<div class="card list gap">
+  <div class="cell"><span>User name</span><span class="end" th:text="${teacher.username}"></span></div>
+  <div class="cell"><span>Class</span><span class="end" th:text="${teacher.className ?: 'No class'}"></span></div>
+  <div class="cell"><span>Mobile</span><a class="end" th:href="${'tel:+91' + teacher.phone}" th:text="${teacher.phone}"></a></div>
+  <div class="cell"><span>Monthly salary</span><span class="end" th:text="${@rupees.of(teacher.salary)}"></span></div>
+  <div class="cell"><span>Joined</span><span class="end" th:text="${#temporals.format(teacher.joinedOn, 'd MMMM yyyy')}"></span></div></div>
+<th:block th:replace="~{class/salary :: slips}"></th:block>
+<h2>Account</h2><div class="card list">
+  <form class="cell" method="post" th:action="@{/office/accounts/{id}/password(id=${teacher.id})}" data-ask="Give a new temporary password? The old one will stop working."><input type="hidden" name="page" th:value="${teacher.id}"><button class="link">New password</button></form>
+  <form class="cell" method="post" th:action="@{/office/accounts/{id}/active(id=${teacher.id})}" th:attr="data-ask=${teacher.active ? 'Mark as left? They will not be able to sign in, and their class will need a new teacher.' : null}"><input type="hidden" name="active" th:value="${!teacher.active}"><button class="link" th:classappend="${teacher.active ? 'red' : ''}" th:text="${teacher.active ? 'Mark as left' : 'Bring back'}"></button></form></div>
+</section></body></html>
