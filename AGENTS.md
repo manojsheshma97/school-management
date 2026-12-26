@@ -26,6 +26,6 @@ mvn test       # needs Docker
 - Money is whole rupees. Lock the student row before checking what is still due.
 - Do not edit an applied migration. Add `V2__...sql`.
 - No inline scripts or styles: the content security policy blocks them.
-- The college original held real people's details and a real mail password. Never copy its data or files here.
+- Use made-up people only, never real records.
 - The demo password is public, so the `local` profile must stay on 127.0.0.1.
 - Design: Apple style (system font, Apple greys, one purple accent, 44px targets, light and dark). Colours are variables at the top of `app.css`.

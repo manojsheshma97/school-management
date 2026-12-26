@@ -2,7 +2,7 @@
 
 One place for a school's attendance, marks, fees, salaries and notices, with a separate view for the office, teachers, students and parents.
 
-It started as a college database project in PHP and MySQL. This is a new version, written from scratch with Spring Boot and PostgreSQL. Everyone in the demo is made up.
+Built with Spring Boot and PostgreSQL. Everyone in the demo is made up.
 
 ## Start
 Needs Java 27, Maven and Docker.
@@ -27,15 +27,14 @@ Needs Docker running, because the tests use a real PostgreSQL.
 | Parent | See attendance, marks and fees for each of their children, read notices, send feedback |
 | Student | See their own attendance, marks, fees and notices |
 
-## What changed from the college version
-| Then | Now |
+## What keeps it safe
+| Part | How |
 |---|---|
-| Typed text was joined into SQL, so anyone could sign in without a password | All values are passed separately from the SQL |
-| Passwords stored as plain MD5 | bcrypt, with a five-minute lock after five wrong tries |
-| Pages trusted the number in the address | Every page checks the role and whether the record belongs to that person |
-| Attendance was a counter, so saving twice counted twice | One row per student per day, which can be corrected |
-| Fees were one running total | Each payment is kept, cannot go over the fee, and is recorded once even if the form is sent twice |
-| No links between tables | Foreign keys and checks in the database |
+| Sign-in | bcrypt passwords, with a five-minute lock after five wrong tries |
+| Access | Every page checks the role and whether the record belongs to that person |
+| Attendance | One row per student per day, so saving twice counts once |
+| Fees | Each payment is kept, cannot go over the fee, and is recorded once even if the form is sent twice |
+| Data | Values are passed separately from the SQL, with foreign keys and checks in the database |
 
 ## How it works
 Browser → Spring MVC and Thymeleaf pages → services → PostgreSQL. Flyway creates the tables in `src/main/resources/db/migration`.
