@@ -11,7 +11,7 @@ Needs Java 27, Maven and Docker.
 ```
 Open http://localhost:8096 and choose Office, Teacher, Parent or Student under "Try the demo".
 
-To stop, press Ctrl+C, then run `docker compose down`. Add `-v` to also erase the demo data.
+To stop the app and its database, run `./stop.sh`. The demo data is kept; `docker compose down -v` erases it.
 
 ## Test
 ```bash

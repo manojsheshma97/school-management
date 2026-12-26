@@ -6,6 +6,7 @@ Spring Boot 4, Thymeleaf, Spring Security, JdbcClient and PostgreSQL. Server-mad
 ```bash
 ./start.sh     # database on port 5439, app on http://localhost:8096 with made-up data
 mvn test       # needs Docker
+./stop.sh      # stops the app, then its database; deletes nothing
 ```
 
 ## Where things are
