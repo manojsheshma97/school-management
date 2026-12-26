@@ -18,7 +18,8 @@ class Security {
     SecurityFilterChain rules(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(paths -> paths
-                        .requestMatchers("/app.css", "/app.js", "/icon.svg", "/login", "/error").permitAll()
+                        .requestMatchers("/app.css", "/app.js", "/icon.svg", "/login", "/error",
+                                "/developer.html", "/developer.css", "/architecture.svg", "/architecture-phone.svg").permitAll()
                         .requestMatchers("/office/**").hasRole("ADMIN")
                         .requestMatchers("/class/**").hasRole("TEACHER")
                         .requestMatchers("/family/**").hasAnyRole("STUDENT", "PARENT")

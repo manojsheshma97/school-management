@@ -126,6 +126,13 @@ class SchoolTest {
     }
 
     @Test
+    void theDeveloperPageOpensForEveryone() throws Exception {
+        for (String file : new String[] {"/developer.html", "/developer.css", "/architecture.svg", "/architecture-phone.svg"}) {
+            web.perform(get(file)).andExpect(status().isOk());
+        }
+    }
+
+    @Test
     void changesNeedTheFormToken() throws Exception {
         web.perform(post("/feedback").session(signIn("parent")).param("message", "x")).andExpect(status().isForbidden());
     }

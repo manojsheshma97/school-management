@@ -11,6 +11,7 @@
   <button class="main">Sign in</button></form>
 <p class="foot">Forgot your password? The school office can give you a new one.</p>
 <div th:if="${demo}"><h2>Try the demo</h2><p class="mute">Everyone in it is made up.</p>
-<div class="choices" th:attr="data-password=${demoPassword}"><button type="button" class="pill" th:each="d : ${demo}" th:attr="data-demo=${d.value}" th:text="${d.key}"></button></div></div>
+<div class="choices" th:attr="data-password=${demoPassword}"><button type="button" class="pill" th:each="d : ${demo}" th:attr="data-demo=${d.value}" th:text="${d.key}"></button></div>
+<p class="foot"><a href="/developer.html">How it works, for developers</a></p></div>
 </div>
 </section></body></html>

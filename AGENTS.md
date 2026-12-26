@@ -29,3 +29,4 @@ mvn test       # needs Docker
 - Use made-up people only, never real records.
 - The demo password is public, so the `local` profile must stay on 127.0.0.1.
 - Design: Apple style (system font, Apple greys, one purple accent, 44px targets, light and dark). Colours are variables at the top of `app.css`.
+- The Developer page (`static/developer.html`) shows measured numbers from `docs/measure.py`. Change them only by measuring again.

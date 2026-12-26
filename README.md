@@ -13,6 +13,10 @@ Open http://localhost:8096 and choose Office, Teacher, Parent or Student under "
 
 To stop the app and its database, run `./stop.sh`. The demo data is kept; `docker compose down -v` erases it.
 
+![Architecture](src/main/resources/static/architecture.svg)
+
+The **Developer** page at http://localhost:8096/developer.html shows how it works and how fast it is.
+
 ## Test
 ```bash
 mvn test
